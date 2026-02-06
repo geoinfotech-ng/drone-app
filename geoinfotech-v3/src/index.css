@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    background-color: #020617;
+    color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+@layer components {
+  .geo-card {
+    @apply bg-geo-dark-900/80 border border-geo-dark-700/50 rounded-xl backdrop-blur-sm;
+  }
+
+  .geo-card-hover {
+    @apply geo-card transition-all duration-200 hover:border-geo-600/30 hover:shadow-geo;
+  }
+
+  .geo-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-geo-700 hover:bg-geo-600 text-white font-medium rounded-lg transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-geo-500/50 focus:ring-offset-2 focus:ring-offset-geo-dark-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .geo-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-geo-dark-800 hover:bg-geo-dark-700 text-geo-dark-200 font-medium rounded-lg border border-geo-dark-600/50 transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-geo-dark-500/50 focus:ring-offset-2 focus:ring-offset-geo-dark-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .geo-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-red-700/80 hover:bg-red-600 text-white font-medium rounded-lg transition-all duration-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50;
+  }
+
+  .geo-input {
+    @apply w-full px-4 py-2.5 bg-geo-dark-800/80 border border-geo-dark-600/50 rounded-lg text-geo-dark-100 placeholder-geo-dark-400 text-sm transition-all duration-200 focus:outline-none focus:border-geo-600/60 focus:ring-1 focus:ring-geo-600/30;
+  }
+
+  .geo-label {
+    @apply block text-sm font-medium text-geo-dark-300 mb-1.5;
+  }
+
+  .geo-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .geo-badge-green {
+    @apply geo-badge bg-geo-900/60 text-geo-400 border border-geo-700/30;
+  }
+
+  .geo-badge-blue {
+    @apply geo-badge bg-blue-900/60 text-blue-400 border border-blue-700/30;
+  }
+
+  .geo-badge-amber {
+    @apply geo-badge bg-amber-900/60 text-amber-400 border border-amber-700/30;
+  }
+
+  .geo-badge-red {
+    @apply geo-badge bg-red-900/60 text-red-400 border border-red-700/30;
+  }
+
+  .geo-stat-card {
+    @apply geo-card p-5 flex flex-col gap-1;
+  }
+
+  .geo-table {
+    @apply w-full text-sm text-left;
+  }
+
+  .geo-table thead {
+    @apply text-xs uppercase text-geo-dark-400 border-b border-geo-dark-700/50;
+  }
+
+  .geo-table th {
+    @apply px-4 py-3 font-medium tracking-wider;
+  }
+
+  .geo-table td {
+    @apply px-4 py-3.5 border-b border-geo-dark-800/50;
+  }
+
+  .geo-table tbody tr {
+    @apply hover:bg-geo-dark-800/40 transition-colors;
+  }
+
+  .geo-sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-geo-dark-400 hover:text-white hover:bg-geo-dark-800/60 transition-all duration-150;
+  }
+
+  .geo-sidebar-link-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white bg-geo-800/20 border border-geo-700/20;
+  }
+
+  .geo-tab {
+    @apply px-4 py-2 text-sm font-medium text-geo-dark-400 hover:text-white transition-colors border-b-2 border-transparent;
+  }
+
+  .geo-tab-active {
+    @apply px-4 py-2 text-sm font-medium text-geo-400 border-b-2 border-geo-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient-geo {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-geo-400 to-geo-600;
+  }
+
+  .border-gradient-geo {
+    border-image: linear-gradient(to right, #22c55e, #065f28) 1;
+  }
+}
+
+/* Custom animations */
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-scan {
+  animation: scan-line 3s linear infinite;
+}
+
+/* Loading spinner */
+.geo-spinner {
+  border: 2px solid #334155;
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
